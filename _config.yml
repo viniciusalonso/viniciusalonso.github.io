@@ -2,8 +2,8 @@ title: Vinícius Alonso's blog about software development, Elixir, TDD, Ruby, OO
 author: viniciusalonso
 email: vba321@hotmail.com
 description: > # this means to ignore newlines until "show_exerpts:"
-  I'm a sofware developer with 6 years of experience.
-  In this blog I'd like to share some ideas about OO, TDD, sofware engineer and more.
+  I'm a software engineer building with AI.
+  I write about AI agents, software design, testing, Ruby and Elixir.
 show_excerpts: true # set to true to show excerpts on the homepage
 
 google_verify: 31ZHOvmtzdqM5Sg01N0CbkfllMYXuvCskCo2vIMGAjw
@@ -14,7 +14,7 @@ sass:
   sass_dir: _sass
 plainwhite:
   name: Vinícius B. Alonso
-  tagline: Developer
+  tagline: Software Engineer building with AI
   date_format: "%b %-d, %Y"
   sitemap: true # set to true to generate sitemap.xml content
   disqus_shortname: http-viniciusalonso-github-io
