@@ -3,29 +3,38 @@
 <head>
 	{%- include head.html -%}
 </head>
-<body>
-	<main class="container">
-		<section class="about">
-			<img src="{{ "https://avatars0.githubusercontent.com/u/4620253?s=400&u=dd0cec00d963c3021754bc9581d7d7d1e6451af3&v=4" | relative_url }}" alt="{{ site.plainwhite.name }}" class="avatar">
-			<h2>{{ site.plainwhite.name }}</h2>
-			<p class="tagline">{{ site.plainwhite.tagline }}</p>
-			<ul class="social">
-                {%- if site.plainwhite.social_links.github -%}
-				<a href="https://github.com/{{ site.plainwhite.social_links.github }}"><li><i class="icon-github-circled"></i></li></a>
-                {%- endif -%}
-                {%- if site.plainwhite.social_links.linkedIn -%}
-				<a href="https://www.linkedin.com/{{ site.plainwhite.social_links.linkedIn }}"><li><i class="icon-linkedin-squared"></i></li></a>
-                {%- endif -%}
-                {%- if site.plainwhite.social_links.twitter -%}
-                <a href="https://twitter.com/{{ site.plainwhite.social_links.twitter }}"><li><i class="icon-twitter-squared"></i></li></a>
-                {%- endif -%}
-			</ul>
-			<p>&copy; 2019</p>
-		</section>
-		<section class="content">
-			{{ content }}
-		</section>
+<body{% if page.layout == "home" %} class="is-home"{% endif %}>
+	<header class="hero">
+		{% include scene.html %}
+		<div class="hero-inner">
+			<img src="https://avatars0.githubusercontent.com/u/4620253?s=400&u=dd0cec00d963c3021754bc9581d7d7d1e6451af3&v=4" alt="" class="avatar" width="96" height="96">
+			<div>
+				{%- if page.layout == "home" %}
+				<h1 class="site-name">{{ site.plainwhite.name }}</h1>
+				{%- else %}
+				<a class="site-name" href="{{ "/" | relative_url }}">{{ site.plainwhite.name }}</a>
+				{%- endif %}
+				<p class="tagline">{{ site.plainwhite.tagline }}</p>
+			</div>
+		</div>
+	</header>
+	<main class="content">
+		{{ content }}
 	</main>
+	<footer class="site-footer">
+		<ul class="social">
+			{%- if site.plainwhite.social_links.github %}
+			<li><a href="https://github.com/{{ site.plainwhite.social_links.github }}" aria-label="GitHub"><i class="icon-github-circled"></i></a></li>
+			{%- endif %}
+			{%- if site.plainwhite.social_links.linkedIn %}
+			<li><a href="https://www.linkedin.com/{{ site.plainwhite.social_links.linkedIn }}" aria-label="LinkedIn"><i class="icon-linkedin-squared"></i></a></li>
+			{%- endif %}
+			{%- if site.plainwhite.social_links.twitter %}
+			<li><a href="https://twitter.com/{{ site.plainwhite.social_links.twitter }}" aria-label="Twitter"><i class="icon-twitter-squared"></i></a></li>
+			{%- endif %}
+		</ul>
+		<p>&copy; 2019</p>
+	</footer>
 	{%- if site.plainwhite.analytics_id -%}
 	<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.plainwhite.analytics_id }}"></script>
 	<script>

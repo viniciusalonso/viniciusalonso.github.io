@@ -1,14 +1,16 @@
-@import 'ext/solarized-light';
-
-.highlight {
-	background-color: #f4f4f4;
-}
+@import 'ext/vice-sunset';
 
 div.highlight {
-	padding: 5px 20px;
+	padding: 4px 20px;
+	border-radius: 6px;
+	overflow-x: auto;
+	// Rouge nests a pre.highlight inside div.highlight
+	pre.highlight { background: none; }
 }
-pre.highlight, code {
-	font-family: 'Consolas', Menlo, monospace;
-	line-height: 1.4em;
+pre, code {
+	font-family: Consolas, Menlo, monospace;
+	font-size: 0.9em;
+	line-height: 1.55;
 	tab-size: 4;
 }
+pre code { font-size: 1em; }
